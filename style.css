@@ -1,102 +1,103 @@
 * { box-sizing: border-box; }
 
-body {
+html, body {
   margin: 0;
-  font-family: system-ui, Arial, sans-serif;
-  background: #e8f1fb;
-  color: #1c2b3a;
-}
-
-main {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 12px;
-}
-
-h1 { text-align: center; color: #2b6cb0; letter-spacing: 6px; margin: 6px 0 12px; }
-h2, h3 { margin-top: 0; }
-
-.card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 12px 16px;
-  margin-bottom: 10px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-#money { font-weight: bold; color: #2f855a; font-size: 18px; }
-#clock { font-weight: 600; }
-
-button {
-  background: #2b6cb0;
-  color: #fff;
-  border: 0;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 14px;
-  cursor: pointer;
-}
-button:hover:not(:disabled) { background: #245a94; }
-button:disabled { background: #a0aec0; cursor: not-allowed; }
-button.danger { background: #c53030; width: 100%; }
-button.danger:hover { background: #9b2424; }
-
-.speed button { padding: 6px 9px; margin-right: 3px; background: #718096; }
-.speed button.active { background: #2b6cb0; }
-
-/* Création du personnage */
-.creator { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
-.fields { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 200px; }
-.fields label { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-input[type="text"], select { padding: 8px; font-size: 15px; border: 1px solid #b8c7d9; border-radius: 8px; width: 60%; }
-input[type="color"] { width: 60px; height: 32px; border: 0; background: none; }
-#preview { background: #f1f5fa; border-radius: 10px; }
-#start-btn, #continue-btn { margin-right: 6px; }
-
-/* Scène */
-.stage {
-  position: relative;
-  margin-bottom: 10px;
-  border-radius: 12px;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-  line-height: 0;
+  background: #0b1030;
+  font-family: system-ui, Arial, sans-serif;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
 }
-#canvas { width: 100%; height: auto; display: block; cursor: pointer; touch-action: manipulation; }
 
-#menu {
-  position: absolute;
-  background: #fff;
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #0b1030;
+  font-size: 22px;
+  z-index: 20;
+  padding: 20px;
+}
+#loading small { display: block; margin-top: 12px; font-size: 14px; opacity: 0.75; }
+
+.hud {
+  position: fixed;
+  background: rgba(0, 0, 0, 0.55);
   border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-  padding: 8px;
-  min-width: 210px;
-  line-height: 1.3;
+  padding: 8px 12px;
+  font-size: 15px;
   z-index: 5;
+  pointer-events: none;
 }
-#menu .title { font-weight: bold; margin: 2px 4px 6px; }
-#menu button { display: block; width: 100%; text-align: left; margin-bottom: 4px; }
 
-#msg { font-size: 15px; }
+#hud-time { top: 12px; left: 12px; font-weight: 600; }
 
-/* Besoins */
-.need { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.need span { width: 110px; font-size: 14px; }
-.bar { flex: 1; height: 14px; background: #dbe4ee; border-radius: 7px; overflow: hidden; }
-.bar div { height: 100%; width: 100%; background: #38a169; }
-
-/* Boutique */
-.shop-row {
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 8px; padding: 6px 0; border-bottom: 1px solid #edf1f6; font-size: 14px;
+#minimap {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 160px;
+  height: 160px;
+  border-radius: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+  pointer-events: none;
 }
-.shop-title { font-weight: 600; margin: 10px 0 4px; }
+
+#prompt {
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  background: rgba(20, 90, 40, 0.85);
+}
+
+#hint {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  text-align: center;
+  max-width: 94vw;
+}
+
+#joy {
+  position: fixed;
+  width: 110px;
+  height: 110px;
+  margin: -55px 0 0 -55px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  z-index: 6;
+  pointer-events: none;
+}
+#joyknob {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
 
 .hidden { display: none !important; }
