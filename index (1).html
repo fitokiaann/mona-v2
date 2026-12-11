@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MONA - Simulation de vie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>MONA</h1>
+
+    <!-- Création du personnage -->
+    <section id="start-screen" class="card">
+      <h2>Crée ton personnage</h2>
+      <div class="creator">
+        <canvas id="preview" width="110" height="130"></canvas>
+        <div class="fields">
+          <label>Prénom
+            <input id="name-input" type="text" maxlength="20" placeholder="Son prénom">
+          </label>
+          <label>Peau
+            <select id="skin-input">
+              <option value="#f6d2b0">Claire</option>
+              <option value="#e0ac7e">Mate</option>
+              <option value="#b57a4f">Brune</option>
+              <option value="#7a4a2c">Foncée</option>
+            </select>
+          </label>
+          <label>Cheveux <input id="hair-input" type="color" value="#4a2c17"></label>
+          <label>T-shirt <input id="shirt-input" type="color" value="#e53e3e"></label>
+        </div>
+      </div>
+      <button id="start-btn">Commencer la vie</button>
+      <button id="continue-btn" class="hidden">Continuer ma partie</button>
+    </section>
+
+    <!-- Jeu -->
+    <section id="game-screen" class="hidden">
+      <div class="card top">
+        <div id="who"></div>
+        <div id="clock"></div>
+        <div id="money"></div>
+        <div class="speed">
+          <button data-speed="0" title="Pause">⏸</button>
+          <button data-speed="1" title="Vitesse 1">▶</button>
+          <button data-speed="2" title="Vitesse 2">▶▶</button>
+          <button data-speed="3" title="Vitesse 3">▶▶▶</button>
+        </div>
+        <button id="shop-btn">🛒 Boutique</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="canvas" width="800" height="480"></canvas>
+        <div id="menu" class="hidden"></div>
+      </div>
+
+      <div id="msg" class="card">Clique sur un objet pour agir, ou sur le sol pour te déplacer.</div>
+
+      <div class="card">
+        <h3>Besoins</h3>
+        <div id="needs"></div>
+      </div>
+
+      <div id="shop" class="card hidden"></div>
+
+      <button id="reset-btn" class="danger">Recommencer une nouvelle vie</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
