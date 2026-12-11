@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MONA - Simulation de vie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>MONA</h1>
+
+    <!-- Écran de création du personnage -->
+    <section id="start-screen" class="card">
+      <h2>Crée ton personnage</h2>
+      <input id="name-input" type="text" maxlength="20" placeholder="Son prénom">
+      <button id="start-btn">Commencer la vie</button>
+      <button id="continue-btn" class="hidden">Continuer ma partie</button>
+    </section>
+
+    <!-- Écran de jeu -->
+    <section id="game-screen" class="hidden">
+      <div class="card top">
+        <div><strong id="char-name"></strong> <span id="char-job"></span></div>
+        <div id="clock"></div>
+        <div id="money"></div>
+      </div>
+
+      <div class="card">
+        <h3>Besoins</h3>
+        <div class="need"><span>Faim</span><div class="bar"><div id="bar-faim"></div></div></div>
+        <div class="need"><span>Énergie</span><div class="bar"><div id="bar-energie"></div></div></div>
+        <div class="need"><span>Hygiène</span><div class="bar"><div id="bar-hygiene"></div></div></div>
+        <div class="need"><span>Humeur</span><div class="bar"><div id="bar-humeur"></div></div></div>
+      </div>
+
+      <div class="card">
+        <h3>Actions</h3>
+        <div class="actions">
+          <button data-action="manger">Manger (-5 $)</button>
+          <button data-action="dormir">Dormir</button>
+          <button data-action="douche">Prendre une douche</button>
+          <button data-action="jouer">Jouer</button>
+          <button data-action="travailler">Travailler (4h)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Journal</h3>
+        <ul id="log"></ul>
+      </div>
+
+      <button id="reset-btn" class="danger">Recommencer une nouvelle vie</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
