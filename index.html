@@ -23,11 +23,25 @@
   </div>
 
   <div id="hud-time" class="hud">🕘 Jour 1 — 09:00</div>
+  <div id="toolbar">
+    <button id="btn-wardrobe">👕 Tenue (C)</button>
+  </div>
+  <div id="wardrobe" class="hidden"></div>
+
   <canvas id="minimap" width="160" height="160"></canvas>
   <div id="prompt" class="hud hidden"></div>
+
+  <div id="emotes">
+    <button data-emote="salut">👋 Saluer <small>1</small></button>
+    <button data-emote="danse">💃 Danser <small>2</small></button>
+    <button data-emote="assis">🪑 S'asseoir <small>3</small></button>
+    <button data-emote="joie">🙌 Joie <small>4</small></button>
+    <button id="btn-jump">⬆ Sauter <small>Espace</small></button>
+  </div>
+
   <div id="hint" class="hud">
-    ZQSD / WASD ou flèches : bouger &nbsp;•&nbsp; Maj : courir &nbsp;•&nbsp;
-    Clique sur la scène puis bouge la souris pour tourner la caméra (Échap pour libérer)
+    ZQSD / WASD ou flèches : bouger &nbsp;•&nbsp; Maj : courir &nbsp;•&nbsp; Espace : sauter &nbsp;•&nbsp;
+    Souris : caméra (clique sur la scène, Échap pour libérer)
   </div>
 
   <div id="joy" class="hidden"><div id="joyknob"></div></div>
