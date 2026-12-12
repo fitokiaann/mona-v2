@@ -54,6 +54,47 @@ html, body {
   top: 54px;
   left: 12px;
   z-index: 9;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 70vw;
+}
+
+#place { top: 12px; left: 50%; transform: translateX(-50%); font-weight: 600; }
+
+#toast {
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 17px;
+  background: rgba(20, 30, 70, 0.9);
+  text-align: center;
+  max-width: 92vw;
+  z-index: 11;
+}
+
+#btn-action {
+  position: fixed;
+  bottom: 108px;
+  right: 16px;
+  z-index: 10;
+  font-size: 17px;
+  padding: 14px 20px;
+  background: rgba(40, 140, 70, 0.95);
+}
+
+#fade {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
 }
 
 button {
@@ -83,7 +124,7 @@ button small { opacity: 0.65; margin-left: 4px; }
 }
 
 #prompt {
-  bottom: 112px;
+  bottom: 108px;
   left: 50%;
   transform: translateX(-50%);
   font-size: 18px;

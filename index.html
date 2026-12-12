@@ -8,7 +8,8 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
     }
   }
   </script>
@@ -25,11 +26,16 @@
   <div id="hud-time" class="hud">🕘 Jour 1 — 09:00</div>
   <div id="toolbar">
     <button id="btn-wardrobe">👕 Tenue (C)</button>
+    <button id="btn-quality">🖥 Qualité : HD</button>
   </div>
   <div id="wardrobe" class="hidden"></div>
 
   <canvas id="minimap" width="160" height="160"></canvas>
+  <div id="place" class="hud">📍 Dehors</div>
+
+  <div id="toast" class="hud hidden"></div>
   <div id="prompt" class="hud hidden"></div>
+  <button id="btn-action" class="hidden">E : Entrer</button>
 
   <div id="emotes">
     <button data-emote="salut">👋 Saluer <small>1</small></button>
@@ -41,10 +47,11 @@
 
   <div id="hint" class="hud">
     ZQSD / WASD ou flèches : bouger &nbsp;•&nbsp; Maj : courir &nbsp;•&nbsp; Espace : sauter &nbsp;•&nbsp;
-    Souris : caméra (clique sur la scène, Échap pour libérer)
+    E : entrer / interagir &nbsp;•&nbsp; Souris : caméra (clique sur la scène, Échap pour libérer)
   </div>
 
   <div id="joy" class="hidden"><div id="joyknob"></div></div>
+  <div id="fade"><span id="fadetext"></span></div>
 
   <script type="module" src="game.js"></script>
 </body>
